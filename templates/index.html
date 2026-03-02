@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+
+<div class="background"></div>
+
+<div class="container">
+  <h1>📝 To-Do List</h1>
+
+  <form class="todo-form" method="POST" action="{{ url_for('add') }}">
+    <input type="text" name="title" placeholder="Add a new task..." required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul class="todo-list">
+    {% for task in tasks %}
+    <li class="{% if task.done %}completed{% endif %}">
+      <span>{{ task.title }}</span>
+      <div class="actions">
+        <form action="{{ url_for('toggle', task_id=task.id) }}" method="POST" style="display:inline;">
+          <button type="submit" class="complete">✔</button>
+        </form>
+        <form action="{{ url_for('delete', task_id=task.id) }}" method="POST" style="display:inline;">
+          <button type="submit" class="delete">✖</button>
+        </form>
+      </div>
+    </li>
+    {% else %}
+    <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+
+{% endblock %}

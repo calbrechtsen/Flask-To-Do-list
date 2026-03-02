@@ -1,0 +1,221 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* NYC Background */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+        url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2000&q=80");
+    background-size: cover;
+    background-position: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* Glass Container */
+.container {
+    width: 550px;
+    /* Bigger width */
+    max-width: 90%;
+    /* Responsive on small screens */
+    padding: 50px;
+    /* More breathing room */
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    background: rgba(15, 15, 20, 0.88);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+}
+
+/* COOL HEADING */
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-align: center;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    color: white;
+
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.4),
+        0 0 15px rgba(255, 255, 255, 0.3),
+        0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+/* Subtle shine animation */
+@keyframes shine {
+    0% {
+        background-position: 200%;
+    }
+
+    100% {
+        background-position: -200%;
+    }
+}
+
+/* Thin divider line under title */
+.title::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 2px;
+    margin: 15px auto 0;
+    background: linear-gradient(to right, transparent, white, transparent);
+    opacity: 0.6;
+}
+
+/* Form */
+.todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.todo-form input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: #1f1f2a;
+    color: white;
+    transition: 0.3s;
+}
+
+.todo-form input:focus {
+    box-shadow: 0 0 10px white;
+}
+
+/* Add Button */
+.todo-form button {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: white;
+    color: black;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.todo-form button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 15px white,
+        0 0 30px rgba(255, 255, 255, 0.6);
+}
+
+.todo-form button:active {
+    transform: scale(0.95);
+}
+
+/* To-do list */
+.todo-list {
+    list-style: none;
+}
+
+.todo-list li {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.todo-list li:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.02);
+}
+
+/* Completed */
+.completed span {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+/* Action Buttons */
+.actions button {
+    margin-left: 6px;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+/* Complete Button */
+.complete {
+    background: white;
+    color: black;
+}
+
+.complete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px white;
+}
+
+/* Delete Button */
+.delete {
+    background: black;
+    color: white;
+    border: 1px solid white;
+}
+
+.delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px white;
+}
+
+.actions button:active {
+    transform: scale(0.9);
+}
+
+
+.flash-container {
+    position: fixed;
+    /* stays in one spot on screen */
+    top: 20px;
+    /* distance from top */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    /* above everything else */
+}
+
+.flash-message {
+    background-color: rgba(33, 121, 22, 0.8);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    animation: fadeOut 3s forwards;
+    /* optional: fade out */
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
